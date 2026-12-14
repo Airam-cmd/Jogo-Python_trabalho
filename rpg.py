@@ -1,49 +1,43 @@
-
 import random
 import time
 
-# DADOS DO JOGADOR
-print("================================")
-print("       ULTIMO SOBREVIVENTE")
-print("================================")
+print("O ULTIMO SOBREVIVENTE")
+
 
 nome = input("Digite o nome do jogador: ")
-
 vida = 100
 pocoes = 3
 
-# LISTA DE INIMIGOS
+
 inimigos = [
     {"nome": "Goblin", "vida": 40, "ataque": 10},
     {"nome": "Orc", "vida": 65, "ataque": 15},
     {"nome": "Dragao", "vida": 100, "ataque": 20}
 ]
 
-# FUNCAO PARA MOSTRAR STATUS
+
 def mostrar_status():
-    print("\n========== STATUS ==========")
+    print("\n--- STATUS ---")
     print(f"Jogador: {nome}")
     print(f"Vida: {vida}/100")
     print(f"Pocoes: {pocoes}")
-    print("============================")
 
 
-# INICIO DO JOGO
+
 print(f"\nBem-vindo, {nome}!")
-print("Voce precisa derrotar tres inimigos para escapar.")
+print("Voce precisa derrotar tres inimigos para escapar.\n")
 time.sleep(1)
 
-# LOOP PRINCIPAL: PERCORRE OS INIMIGOS
+
 for inimigo in inimigos:
 
     if vida <= 0:
         break
 
-    print("\n================================")
+    
     print(f"UM {inimigo['nome']} APARECEU!")
-    print("================================")
 
-    # LOOP DE COMBATE
+    
     while vida > 0 and inimigo["vida"] > 0:
 
         mostrar_status()
@@ -56,7 +50,11 @@ for inimigo in inimigos:
         print("[2] Defender")
         print("[3] Usar pocao")
 
-        escolha = input("Escolha: ")
+        try:
+            escolha = input("Escolha: ")
+        except ValueError:
+            print("\nDigite um numero entre 1 e 3!")
+            continue
 
         defendendo = False
 
@@ -93,11 +91,7 @@ for inimigo in inimigos:
                 print("\nVoce nao possui mais pocoes!")
                 continue
 
-        else:
-            print("\nOpcao invalida!")
-            continue
-
-        # ATAQUE DO INIMIGO
+        
         if inimigo["vida"] > 0:
 
             dano_inimigo = random.randint(
@@ -117,10 +111,10 @@ for inimigo in inimigos:
 
         time.sleep(1)
 
-    # RESULTADO DO COMBATE
+    
     if vida > 0:
         print(f"\nVoce derrotou o {inimigo['nome']}!")
-        print("Prepare-se para o proximo inimigo.")
+        print("Prepare-se para o proximo inimigo.\n")
         time.sleep(1)
 
     else:
@@ -128,15 +122,12 @@ for inimigo in inimigos:
         break
 
 
-# RESULTADO FINAL
-print("\n================================")
 
 if vida > 0:
-    print(f"PARABENS, {nome}!")
-    print("Voce derrotou todos os inimigos!")
-    print("Voce conseguiu escapar da masmorra!")
+    print(f"""PARABENS, {nome}!
+    Voce derrotou todos os inimigos!
+    Com isso, você conseguiu escapar da masmorra!""")
+   
 else:
     print("FIM DE JOGO!")
-    print("Voce nao conseguiu escapar.")
-
-print("================================")
+    print("Você morreu e nao conseguiu escapar ;(")
